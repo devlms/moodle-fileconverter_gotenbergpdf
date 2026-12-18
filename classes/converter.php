@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace fileconverter_gotenberg;
+namespace fileconverter_gotenbergpdf;
 
 use core_files\conversion;
 use GuzzleHttp\Exception\GuzzleException;
@@ -22,7 +22,7 @@ use GuzzleHttp\Exception\GuzzleException;
 /**
  * Converts documents to PDF with a Gotenberg server (POST /forms/libreoffice/convert, multipart field "files").
  *
- * @package    fileconverter_gotenberg
+ * @package    fileconverter_gotenbergpdf
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -50,7 +50,7 @@ class converter implements \core_files\converter_interface {
      * @return bool
      */
     public static function are_requirements_met() {
-        return trim((string)get_config('fileconverter_gotenberg', 'url')) !== '';
+        return trim((string)get_config('fileconverter_gotenbergpdf', 'url')) !== '';
     }
 
     /**
@@ -81,15 +81,15 @@ class converter implements \core_files\converter_interface {
      */
     public function start_document_conversion(conversion $conversion) {
         $file = $conversion->get_sourcefile();
-        $url = rtrim((string)get_config('fileconverter_gotenberg', 'url'), '/') . '/forms/libreoffice/convert';
+        $url = rtrim((string)get_config('fileconverter_gotenbergpdf', 'url'), '/') . '/forms/libreoffice/convert';
         $options = [
             'multipart' => [['name' => 'files', 'contents' => $file->get_content(), 'filename' => $file->get_filename()]],
-            'timeout' => max(10, (int)get_config('fileconverter_gotenberg', 'timeout') ?: 120),
+            'timeout' => max(10, (int)get_config('fileconverter_gotenbergpdf', 'timeout') ?: 120),
             'http_errors' => false,
         ];
-        $user = (string)get_config('fileconverter_gotenberg', 'username');
+        $user = (string)get_config('fileconverter_gotenbergpdf', 'username');
         if ($user !== '') {
-            $options['auth'] = [$user, (string)get_config('fileconverter_gotenberg', 'password')];
+            $options['auth'] = [$user, (string)get_config('fileconverter_gotenbergpdf', 'password')];
         }
         try {
             $response = $this->client->post($url, $options);

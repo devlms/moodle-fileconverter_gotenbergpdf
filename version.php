@@ -17,16 +17,16 @@
 /**
  * Version details.
  *
- * @package    fileconverter_gotenberg
+ * @package    fileconverter_gotenbergpdf
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->component = 'fileconverter_gotenberg';
-$plugin->version = 2026112300;
+$plugin->component = 'fileconverter_gotenbergpdf';
+$plugin->version = 2026121800;
 $plugin->requires = 2024100700;
 $plugin->supported = [405, 503];
 $plugin->maturity = MATURITY_BETA;
-$plugin->release = '0.1.0';
+$plugin->release = '0.2.0';

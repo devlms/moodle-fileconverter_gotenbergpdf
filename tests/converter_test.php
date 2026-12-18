@@ -14,18 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace fileconverter_gotenberg;
+namespace fileconverter_gotenbergpdf;
 
 use core_files\conversion;
 use GuzzleHttp\Psr7\Response;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\fileconverter_gotenbergpdf\converter::class)]
 /**
  * Tests for the Gotenberg document converter.
  *
- * @package    fileconverter_gotenberg
+ * @package    fileconverter_gotenbergpdf
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \fileconverter_gotenberg\converter
+ * @covers     \fileconverter_gotenbergpdf\converter
  */
 final class converter_test extends \advanced_testcase {
     /**
@@ -47,7 +48,7 @@ final class converter_test extends \advanced_testcase {
     public function test_requirements_and_supported_formats(): void {
         $this->resetAfterTest();
         $this->assertFalse(converter::are_requirements_met());
-        set_config('url', 'http://gotenberg:3000', 'fileconverter_gotenberg');
+        set_config('url', 'http://gotenberg:3000', 'fileconverter_gotenbergpdf');
         $this->assertTrue(converter::are_requirements_met());
         $this->assertTrue(converter::supports('docx', 'pdf'));
         $this->assertTrue(converter::supports('odt', 'pdf'));
@@ -57,7 +58,7 @@ final class converter_test extends \advanced_testcase {
 
     public function test_successful_conversion_stores_the_pdf(): void {
         $this->resetAfterTest();
-        set_config('url', 'http://gotenberg:3000/', 'fileconverter_gotenberg');
+        set_config('url', 'http://gotenberg:3000/', 'fileconverter_gotenbergpdf');
         $history = [];
         ['mock' => $mock, 'client' => $client] = $this->get_mocked_http_client($history);
         $mock->append(new Response(200, ['Content-Type' => 'application/pdf'], '%PDF-1.7 fake'));
@@ -76,7 +77,7 @@ final class converter_test extends \advanced_testcase {
 
     public function test_server_error_or_non_pdf_answer_fails(): void {
         $this->resetAfterTest();
-        set_config('url', 'http://gotenberg:3000', 'fileconverter_gotenberg');
+        set_config('url', 'http://gotenberg:3000', 'fileconverter_gotenbergpdf');
         ['mock' => $mock, 'client' => $client] = $this->get_mocked_http_client();
         $mock->append(new Response(500, [], 'LibreOffice failed'));
         $mock->append(new Response(200, ['Content-Type' => 'text/html'], '<html>proxy login</html>'));

@@ -1,4 +1,4 @@
-# Gotenberg document converter (fileconverter_gotenberg)
+# Gotenberg document converter (fileconverter_gotenbergpdf)
 
 Converts Word, Excel, PowerPoint and OpenDocument files to PDF for Moodle with [Gotenberg](https://gotenberg.dev), a document conversion server you run yourself in Docker. Moodle needs a document converter so teachers can annotate submitted files in the assignment grader.
 

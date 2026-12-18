@@ -17,7 +17,7 @@
 /**
  * Settings.
  *
- * @package    fileconverter_gotenberg
+ * @package    fileconverter_gotenbergpdf
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,30 +26,30 @@ defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig) {
     $settings->add(new admin_setting_configtext(
-        'fileconverter_gotenberg/url',
-        get_string('url', 'fileconverter_gotenberg'),
-        get_string('url_desc', 'fileconverter_gotenberg'),
+        'fileconverter_gotenbergpdf/url',
+        get_string('url', 'fileconverter_gotenbergpdf'),
+        get_string('url_desc', 'fileconverter_gotenbergpdf'),
         '',
         PARAM_URL
     ));
     $settings->add(new admin_setting_configtext(
-        'fileconverter_gotenberg/timeout',
-        get_string('timeout', 'fileconverter_gotenberg'),
-        get_string('timeout_desc', 'fileconverter_gotenberg'),
+        'fileconverter_gotenbergpdf/timeout',
+        get_string('timeout', 'fileconverter_gotenbergpdf'),
+        get_string('timeout_desc', 'fileconverter_gotenbergpdf'),
         120,
         PARAM_INT
     ));
     $settings->add(new admin_setting_configtext(
-        'fileconverter_gotenberg/username',
-        get_string('username', 'fileconverter_gotenberg'),
-        get_string('username_desc', 'fileconverter_gotenberg'),
+        'fileconverter_gotenbergpdf/username',
+        get_string('username', 'fileconverter_gotenbergpdf'),
+        get_string('username_desc', 'fileconverter_gotenbergpdf'),
         '',
         PARAM_RAW_TRIMMED
     ));
     $settings->add(new admin_setting_configpasswordunmask(
-        'fileconverter_gotenberg/password',
-        get_string('password', 'fileconverter_gotenberg'),
-        get_string('password_desc', 'fileconverter_gotenberg'),
+        'fileconverter_gotenbergpdf/password',
+        get_string('password', 'fileconverter_gotenbergpdf'),
+        get_string('password_desc', 'fileconverter_gotenbergpdf'),
         ''
     ));
 }

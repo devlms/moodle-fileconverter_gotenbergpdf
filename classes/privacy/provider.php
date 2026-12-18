@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace fileconverter_gotenberg\privacy;
+namespace fileconverter_gotenbergpdf\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -25,7 +25,7 @@ use core_privacy\local\request\userlist;
 /**
  * Privacy: nothing is stored here; documents are sent to the administrator's Gotenberg server.
  *
- * @package    fileconverter_gotenberg
+ * @package    fileconverter_gotenbergpdf
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
